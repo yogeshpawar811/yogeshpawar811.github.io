@@ -1,0 +1,1518 @@
+<!doctype html><html><meta charset="utf-8"><title>SDET interview handbook</title><style>body{font:16px/1.6 system-ui;max-width:850px;margin:40px auto;padding:20px;color:#183047}pre{white-space:pre-wrap;font:inherit}section{break-before:page}button{padding:12px}@media print{button{display:none}}</style><h1>SDET interview handbook</h1><p>Yogesh Pawar | 510 source questions across six projects. Historical answers may describe earlier versions; check current README and CI before interviews.</p><button onclick="print()">Print / save PDF</button><section><h2>playwright-typescript-framework</h2><a href="https://github.com/yogeshpawar811/playwright-typescript-framework">Current repository</a><pre># Interview preparation
+
+1. Why fixtures? They compose test-scoped dependencies and avoid duplicated setup.
+2. Why page objects? They encapsulate locators and interactions while assertions remain in tests.
+3. Why API and UI layers? API tests isolate business contracts; UI tests validate user-visible behavior.
+4. How do you prevent duplicate payments? A unique idempotency key identifies a request; replay returns the original result and changed payload returns conflict.
+5. How do you parallelize? Independent test data and unique keys avoid collisions. Production requires durable transactional storage.
+6. How do you debug failures? HTML reports, traces, screenshots and videos; retries are diagnostic.
+7. How would you extend this? Add authentication, schema validation, database reconciliation, cross-browser projects and contract tests.
+8. What is not production-ready? No authentication, durable persistence, real settlement, authorization or financial ledger.
+9. Why role and label locators? They reflect user-facing semantics and reduce DOM coupling.
+10. How do you manage environments? BASE_URL is injected at runtime; the local server starts automatically otherwise.
+</pre></section><section><h2>agentic-ai-testing-framework</h2><a href="https://github.com/yogeshpawar811/agentic-ai-testing-framework">Current repository</a><pre># 50 interview questions
+
+## 1. What is an agent?
+A workflow that selects actions based on input and state.
+
+## 2. Why LangGraph?
+Explicit nodes, conditional edges and checkpointed execution.
+
+## 3. What is state?
+Typed data passed between nodes.
+
+## 4. What is a node?
+A function returning state updates.
+
+## 5. What is an edge?
+A transition between nodes.
+
+## 6. What is conditional routing?
+Selecting the next node from state.
+
+## 7. What is START?
+Graph entry marker.
+
+## 8. What is END?
+Graph termination marker.
+
+## 9. What is a checkpoint?
+Saved graph state for a thread.
+
+## 10. What is a thread ID?
+Identifier for checkpoint isolation.
+
+## 11. What is interrupt?
+Pause execution for external input.
+
+## 12. How resume?
+Command(resume=decision) with same thread.
+
+## 13. Why strict approval?
+Only literal True authorizes execution.
+
+## 14. What is a side effect?
+A change outside the response, such as ledger debit.
+
+## 15. How test rejection?
+Assert no ledger record and unchanged balance.
+
+## 16. What is idempotency?
+Same key and payload do not debit twice.
+
+## 17. What is conflict?
+Same key with different payload.
+
+## 18. Why synthetic data?
+Avoid exposing customer or client information.
+
+## 19. What is RAG?
+Retrieve evidence before generating an answer.
+
+## 20. How retrieve here?
+Keyword matching against local policies.
+
+## 21. What is grounding?
+Answer supported by cited evidence.
+
+## 22. How measure here?
+Exact policy text and citation match.
+
+## 23. What is hallucination?
+Unsupported generated claim.
+
+## 24. Why exact match limited?
+Valid paraphrases may fail.
+
+## 25. What is golden data?
+Inputs with independently specified expected outcomes.
+
+## 26. Why parameterize?
+Execute many cases using shared assertions.
+
+## 27. What is intent accuracy?
+Correct intents divided by evaluated examples.
+
+## 28. What is tool accuracy?
+Correct tool choices divided by evaluated examples.
+
+## 29. How inspect trajectory?
+Assert recorded node sequence.
+
+## 30. How validate arguments?
+Check amount and beneficiary before execution.
+
+## 31. Why Pydantic?
+Enforce structured response types.
+
+## 32. Why forbid extra fields?
+Reject unexpected response properties.
+
+## 33. What is prompt injection?
+Input attempting to override intended behavior.
+
+## 34. How test it here?
+Known adversarial phrases must route to denial.
+
+## 35. Why not sufficient?
+Keyword rules do not generalize to arbitrary attacks.
+
+## 36. What is authorization?
+Checking permission to perform an action.
+
+## 37. Is demo identity authenticated?
+No; caller identity is synthetic.
+
+## 38. How improve authorization?
+Use verified identity and server-side access policy.
+
+## 39. How test isolation?
+Use distinct thread IDs and inspect pending state.
+
+## 40. Why mock model?
+Reproducible offline regression.
+
+## 41. What does mock not prove?
+Real model reasoning or adversarial robustness.
+
+## 42. How evaluate real models?
+Separate repeated runs with labeled datasets and thresholds.
+
+## 43. What is pytest coverage?
+Executed code measured by coverage instrumentation.
+
+## 44. What is JUnit XML?
+Machine-readable test outcomes.
+
+## 45. What is Allure?
+Test reporting with raw results and optional HTML generation.
+
+## 46. Why CI?
+Repeat validation on code changes.
+
+## 47. How test insufficient funds?
+Approve a transfer exceeding balance and assert no debit.
+
+## 48. How improve persistence?
+Transactional database and durable checkpoint store.
+
+## 49. How test retries?
+Inject transient failures and verify bounded retry and no duplicate effects; not implemented here.
+
+## 50. How explain project honestly?
+A deterministic LangGraph banking test demonstration, not a deployed bank or real LLM benchmark.
+</pre></section><section><h2>python-pytest-api-framework</h2><a href="https://github.com/yogeshpawar811/python-pytest-api-framework">Current repository</a><pre># 100 interview questions and answers
+
+## 1. How do you explain status codes in HTTP testing?
+201 creation, 200 replay, 401 invalid authentication, 403 forbidden, 422 invalid input.
+
+## 2. How do you explain methods in HTTP testing?
+GET reads and POST creates in this demo.
+
+## 3. How do you explain headers in HTTP testing?
+Bearer token and Idempotency-Key are sent as headers.
+
+## 4. How do you explain timeouts in HTTP testing?
+Client uses bounded request timeouts.
+
+## 5. How do you explain sessions in HTTP testing?
+Requests Session reuses connections and stores headers.
+
+## 6. How do you explain content types in HTTP testing?
+JSON bodies are validated by FastAPI.
+
+## 7. How do you explain pagination in HTTP testing?
+Not implemented; test page boundaries and stable ordering.
+
+## 8. How do you explain rate limits in HTTP testing?
+Not implemented; test throttling and recovery.
+
+## 9. How do you explain safe methods in HTTP testing?
+GET should not mutate state.
+
+## 10. How do you explain idempotent methods in HTTP testing?
+Repeated identical idempotent operations should not duplicate effects.
+
+## 11. How do you explain JWT signature in Authentication testing?
+HS256 signature verified against demo secret.
+
+## 12. How do you explain expiry in Authentication testing?
+Expired tokens return 401.
+
+## 13. How do you explain issuer in Authentication testing?
+Issuer must equal demo.
+
+## 14. How do you explain audience in Authentication testing?
+Audience must equal bank.
+
+## 15. How do you explain subject in Authentication testing?
+Subject identifies synthetic role.
+
+## 16. How do you explain role separation in Authentication testing?
+Separate admin and customer passwords.
+
+## 17. How do you explain token tampering in Authentication testing?
+Wrong signing key must return 401.
+
+## 18. How do you explain secret rotation in Authentication testing?
+Not implemented; use managed keys and rotation tests.
+
+## 19. How do you explain OAuth distinction in Authentication testing?
+Demo token endpoint is not an OAuth authorization server.
+
+## 20. How do you explain credential masking in Authentication testing?
+Never log real tokens or passwords.
+
+## 21. How do you explain row locks in PostgreSQL testing?
+SELECT FOR UPDATE serializes account changes.
+
+## 22. How do you explain atomicity in PostgreSQL testing?
+Debit, payment and event commit together.
+
+## 23. How do you explain rollback in PostgreSQL testing?
+Exceptions roll back the transaction.
+
+## 24. How do you explain unique constraints in PostgreSQL testing?
+Account plus idempotency key is unique.
+
+## 25. How do you explain foreign keys in PostgreSQL testing?
+Payment references account and event references payment.
+
+## 26. How do you explain parameter binding in PostgreSQL testing?
+SQL placeholders separate values from SQL syntax.
+
+## 27. How do you explain isolation in PostgreSQL testing?
+Row locks protect the tested account-level invariant.
+
+## 28. How do you explain deadlocks in PostgreSQL testing?
+Not explicitly tested; use ordered locking and bounded retries.
+
+## 29. How do you explain connection lifecycle in PostgreSQL testing?
+Context-managed connections close after transactions.
+
+## 30. How do you explain test cleanup in PostgreSQL testing?
+Unique test accounts isolate cases; persistent demo data needs cleanup.
+
+## 31. How do you explain idempotency key in Payments testing?
+Client supplies a key scoped to account.
+
+## 32. How do you explain replay in Payments testing?
+Same payload returns existing payment.
+
+## 33. How do you explain conflict in Payments testing?
+Different payload with same key returns 409.
+
+## 34. How do you explain insufficient funds in Payments testing?
+No debit when funds are insufficient.
+
+## 35. How do you explain boundary amounts in Payments testing?
+Test zero, negative, exact balance and over-limit amounts.
+
+## 36. How do you explain beneficiary validation in Payments testing?
+Only known demo beneficiaries accepted.
+
+## 37. How do you explain external outage in Payments testing?
+Stub returns 503 before debit.
+
+## 38. How do you explain event consistency in Payments testing?
+Event row committed with payment, not actual notification delivery.
+
+## 39. How do you explain concurrent debit in Payments testing?
+Two competing requests cannot both overspend.
+
+## 40. How do you explain timeout after commit in Payments testing?
+Not implemented in this framework; retry same key and reconcile.
+
+## 41. How do you explain JSON Schema in Contracts testing?
+Independent payment response schema validates shape.
+
+## 42. How do you explain required fields in Contracts testing?
+Missing required fields violate schema.
+
+## 43. How do you explain extra properties in Contracts testing?
+Unexpected properties rejected.
+
+## 44. How do you explain UUID format in Contracts testing?
+FormatChecker checks UUID.
+
+## 45. How do you explain OpenAPI in Contracts testing?
+FastAPI generates OpenAPI; smoke check verifies paths.
+
+## 46. How do you explain backward compatibility in Contracts testing?
+Preserve compatible fields and semantics.
+
+## 47. How do you explain consumer contracts in Contracts testing?
+Not implemented; use consumer expectations and provider verification.
+
+## 48. How do you explain negative payloads in Contracts testing?
+Malformed input must fail without side effects.
+
+## 49. How do you explain strict types in Contracts testing?
+Strict integer fields reject strings and booleans.
+
+## 50. How do you explain schema drift in Contracts testing?
+Compare independent schema against responses.
+
+## 51. How do you explain fixtures in PyTest testing?
+Fixtures create clients and unique accounts.
+
+## 52. How do you explain parametrize in PyTest testing?
+One test function runs multiple data cases.
+
+## 53. How do you explain assertions in PyTest testing?
+Check status, payload and database effects.
+
+## 54. How do you explain markers in PyTest testing?
+Markers can select suites; not configured yet.
+
+## 55. How do you explain xdist in PyTest testing?
+Two workers run regression concurrently.
+
+## 56. How do you explain worker isolation in PyTest testing?
+Unique account IDs avoid cross-worker collisions.
+
+## 57. How do you explain test IDs in PyTest testing?
+Parameter IDs identify failing inputs.
+
+## 58. How do you explain setup in PyTest testing?
+Fixture provisions account.
+
+## 59. How do you explain teardown in PyTest testing?
+Client sessions close after test.
+
+## 60. How do you explain flaky tests in PyTest testing?
+Investigate nondeterminism rather than hide with retries.
+
+## 61. How do you explain BOLA in Security testing?
+Customer cannot access other-prefixed accounts.
+
+## 62. How do you explain RBAC in Security testing?
+Admin-only creation is enforced.
+
+## 63. How do you explain mass assignment in Security testing?
+Extra request fields rejected.
+
+## 64. How do you explain SQL injection in Security testing?
+Parameterized SQL prevents input becoming SQL syntax.
+
+## 65. How do you explain authentication failure in Security testing?
+Invalid token returns 401.
+
+## 66. How do you explain authorization failure in Security testing?
+Valid identity without permission returns 403.
+
+## 67. How do you explain least privilege in Security testing?
+Restrict database and service credentials in production.
+
+## 68. How do you explain synthetic data in Security testing?
+All records are fabricated.
+
+## 69. How do you explain dependency audit in Security testing?
+pip-audit checks installed dependency inventory.
+
+## 70. How do you explain audit limitations in Security testing?
+No known findings does not establish application security.
+
+## 71. How do you explain HTTP stub in Integration testing?
+External FastAPI process simulates validation.
+
+## 72. How do you explain service health in Integration testing?
+Health endpoints confirm readiness.
+
+## 73. How do you explain Docker Compose in Integration testing?
+Compose runs API, external service and database.
+
+## 74. How do you explain network names in Integration testing?
+Service names resolve within Compose network.
+
+## 75. How do you explain database readiness in Integration testing?
+pg_isready checks database availability.
+
+## 76. How do you explain failure injection in Integration testing?
+Jane beneficiary triggers synthetic outage.
+
+## 77. How do you explain retry limits in Integration testing?
+No automatic retries in payment path.
+
+## 78. How do you explain correlation IDs in Integration testing?
+Not implemented; propagate request identifiers.
+
+## 79. How do you explain observability in Integration testing?
+CI collects logs and reports.
+
+## 80. How do you explain service boundaries in Integration testing?
+Two HTTP processes, not eight independently deployed services.
+
+## 81. How do you explain Excel in Data testing?
+Workbook round-trip drives parameterized payment assertions.
+
+## 82. How do you explain JSON in Data testing?
+JSON Schema stored as JSON.
+
+## 83. How do you explain CSV in Data testing?
+CSV not implemented.
+
+## 84. How do you explain expected results in Data testing?
+Expected status is specified before execution.
+
+## 85. How do you explain boundary values in Data testing?
+Test exact balance and invalid amounts.
+
+## 86. How do you explain equivalence classes in Data testing?
+Group inputs by expected behavior.
+
+## 87. How do you explain unique accounts in Data testing?
+UUIDs avoid collisions.
+
+## 88. How do you explain data independence in Data testing?
+Each test provisions its own account.
+
+## 89. How do you explain reproducibility in Data testing?
+Dependency inventory helps reproduce environment.
+
+## 90. How do you explain test oracles in Data testing?
+Independent expected values prevent tautological assertions.
+
+## 91. How do you explain quality gates in CI testing?
+Tests and audit block successful CI.
+
+## 92. How do you explain JUnit in CI testing?
+JUnit XML records outcomes.
+
+## 93. How do you explain Allure in CI testing?
+Allure raw results are exported.
+
+## 94. How do you explain coverage in CI testing?
+Server coverage is collected separately.
+
+## 95. How do you explain artifact retention in CI testing?
+Artifacts retain execution evidence.
+
+## 96. How do you explain dependency inventory in CI testing?
+pip freeze records installed versions.
+
+## 97. How do you explain lockfiles in CI testing?
+Full lockfile not yet committed.
+
+## 98. How do you explain blocking audit in CI testing?
+Known findings fail the workflow.
+
+## 99. How do you explain parallel jobs in CI testing?
+xdist runs two test workers.
+
+## 100. How do you explain release evidence in CI testing?
+Publish only verified results and limitations.
+</pre></section><section><h2>banking-payment-testing</h2><a href="https://github.com/yogeshpawar811/banking-payment-testing">Current repository</a><pre># 150 banking interview questions
+
+## 1. Explain near-real-time processing in FPS.
+FPS is designed for near-real-time transfers.
+
+## 2. Explain outbound debit in FPS.
+Outbound settlement reduces the simulated customer balance.
+
+## 3. Explain inbound credit in FPS.
+Inbound settlement increases it.
+
+## 4. Explain duplicate reference in FPS.
+Identical initiation returns the existing payment; changed payload conflicts.
+
+## 5. Explain rejection in FPS.
+Reject before submission without ledger movement.
+
+## 6. Explain settlement in FPS.
+Settlement posts a balanced journal.
+
+## 7. Explain return in FPS.
+Full return posts compensating entries.
+
+## 8. Explain insufficient funds in FPS.
+Reject settlement if balance would become negative.
+
+## 9. Explain limits in FPS.
+Limits are fictional configurable constants.
+
+## 10. Explain reconciliation in FPS.
+Compare settled references and amounts.
+
+## 11. Explain gross settlement in CHAPS.
+CHAPS uses real-time gross settlement in the real scheme.
+
+## 12. Explain high value in CHAPS.
+High-value use is common; no official minimum is assumed.
+
+## 13. Explain maker in CHAPS.
+Maker initiates.
+
+## 14. Explain checker in CHAPS.
+Checker approves independently.
+
+## 15. Explain self approval in CHAPS.
+Same actor cannot approve.
+
+## 16. Explain pending state in CHAPS.
+CHAPS starts pending approval.
+
+## 17. Explain submission in CHAPS.
+Only approved payments can submit.
+
+## 18. Explain cutoffs in CHAPS.
+Real cutoffs are not implemented.
+
+## 19. Explain return in CHAPS.
+Full simulated reversal is supported.
+
+## 20. Explain audit in CHAPS.
+Production needs immutable actor audit records.
+
+## 21. Explain batch processing in Bacs.
+Bacs is batch-oriented.
+
+## 22. Explain Direct Credit in Bacs.
+Direct Credit pushes funds to recipients.
+
+## 23. Explain Direct Debit in Bacs.
+Direct Debit collects under authorization.
+
+## 24. Explain business days in Bacs.
+Demo excludes weekends only.
+
+## 25. Explain submission day in Bacs.
+Demo starts on supplied date.
+
+## 26. Explain settlement day in Bacs.
+Demo settles two weekdays later.
+
+## 27. Explain mandate in Bacs.
+Active mandate required for debit.
+
+## 28. Explain cancellation in Bacs.
+Cancellation blocks settlement.
+
+## 29. Explain unpaid collection in Bacs.
+Insufficient funds raises a rule error; formal unpaid messages are absent.
+
+## 30. Explain holidays in Bacs.
+UK holidays are not implemented.
+
+## 31. Explain double entry in Ledger.
+Each journal has equal debit and credit.
+
+## 32. Explain customer liability in Ledger.
+Customer deposits are liabilities to the bank.
+
+## 33. Explain settlement asset in Ledger.
+Settlement asset is the offset account.
+
+## 34. Explain debit in Ledger.
+Outbound debits customer liability.
+
+## 35. Explain credit in Ledger.
+Outbound credits settlement asset.
+
+## 36. Explain opening balance in Ledger.
+Initial balance is synthetic.
+
+## 37. Explain closing balance in Ledger.
+Closing balance reflects net customer movement.
+
+## 38. Explain compensation in Ledger.
+Return adds reverse entries.
+
+## 39. Explain atomicity in Ledger.
+Engine lock protects in-process updates; database persistence is separate.
+
+## 40. Explain minor units in Ledger.
+Integer pence avoids binary float rounding.
+
+## 41. Explain missing reference in Reconciliation.
+Expected reference absent externally.
+
+## 42. Explain unexpected reference in Reconciliation.
+External reference absent internally.
+
+## 43. Explain amount mismatch in Reconciliation.
+Same reference with different amount.
+
+## 44. Explain duplicate external record in Reconciliation.
+Dictionary input cannot detect duplicates; production needs record lists.
+
+## 45. Explain statement in Reconciliation.
+Statement filters customer journal entries.
+
+## 46. Explain settlement record in Reconciliation.
+Match original settled payment amount.
+
+## 47. Explain return record in Reconciliation.
+Return reconciliation is not separately implemented.
+
+## 48. Explain exception queue in Reconciliation.
+Exception queue is not implemented.
+
+## 49. Explain matching in Reconciliation.
+Compare reference and amount.
+
+## 50. Explain audit trail in Reconciliation.
+Production needs durable event and actor history.
+
+## 51. Explain pain.001 in XML.
+Customer credit transfer initiation.
+
+## 52. Explain pain.002 in XML.
+Customer payment status report.
+
+## 53. Explain pain.008 in XML.
+Customer direct debit initiation.
+
+## 54. Explain pacs.008 in XML.
+FI customer credit transfer.
+
+## 55. Explain pacs.009 in XML.
+FI credit transfer.
+
+## 56. Explain pacs.002 in XML.
+FI payment status report.
+
+## 57. Explain pacs.004 in XML.
+Payment return.
+
+## 58. Explain camt.053 in XML.
+Bank-to-customer statement.
+
+## 59. Explain camt.054 in XML.
+Debit or credit notification.
+
+## 60. Explain camt.056 in XML.
+Cancellation request; examples are synthetic envelopes, not official schemas.
+
+## 61. Explain fixtures in Testing.
+Create fresh Bank per test.
+
+## 62. Explain parameterization in Testing.
+Exercise scheme, direction and amount combinations.
+
+## 63. Explain boundary in Testing.
+Test zero, exact balance and limit plus one.
+
+## 64. Explain negative in Testing.
+Reject invalid amount or mandate.
+
+## 65. Explain state transition in Testing.
+Reject settlement before submission.
+
+## 66. Explain concurrency in Testing.
+Competing requests cannot overspend.
+
+## 67. Explain idempotency in Testing.
+Replay settlement without second debit.
+
+## 68. Explain database assertion in Testing.
+Query persisted grouped journal totals.
+
+## 69. Explain test isolation in Testing.
+Unique database run IDs isolate workers.
+
+## 70. Explain coverage in Testing.
+Measure executed code, not correctness alone.
+
+## 71. Explain role checks in Security.
+Checker role and different actor required.
+
+## 72. Explain identity in Security.
+Actor strings are synthetic.
+
+## 73. Explain authorization in Security.
+No production access control.
+
+## 74. Explain authentication in Security.
+Dashboard has no authentication and is local demo only.
+
+## 75. Explain XML entities in Security.
+Reject declaration markup and oversized XML.
+
+## 76. Explain input validation in Security.
+Strict integer amounts and known schemes.
+
+## 77. Explain secrets in Security.
+No real credentials in repository.
+
+## 78. Explain dependency audit in Security.
+pip-audit checks known dependency findings.
+
+## 79. Explain synthetic data in Security.
+All records are fictional.
+
+## 80. Explain least privilege in Security.
+Production requires scoped service identities.
+
+## 81. Explain retry in Reliability.
+Replay same reference for idempotent operations.
+
+## 82. Explain timeout in Reliability.
+Timeout injection not implemented.
+
+## 83. Explain unknown outcome in Reliability.
+Unknown outcome workflow not implemented.
+
+## 84. Explain duplicate settlement in Reliability.
+Repeated settled reference returns existing payment.
+
+## 85. Explain overspending in Reliability.
+Balance check under lock prevents negative balance.
+
+## 86. Explain locking in Reliability.
+RLock protects a single process.
+
+## 87. Explain rollback in Reliability.
+Database transaction rolls back on exception.
+
+## 88. Explain durability in Reliability.
+Journal snapshot persists; engine state is not durable.
+
+## 89. Explain recovery in Reliability.
+Restart recovery is not implemented.
+
+## 90. Explain event consistency in Reliability.
+Journal entries are added together in memory.
+
+## 91. Explain Docker in Delivery.
+Container packages the demo.
+
+## 92. Explain Compose in Delivery.
+Compose starts database and test runner.
+
+## 93. Explain PostgreSQL in Delivery.
+Persist balanced journal snapshots.
+
+## 94. Explain CI in Delivery.
+GitHub Actions runs tests with a database service.
+
+## 95. Explain Allure in Delivery.
+Raw Allure results are exported.
+
+## 96. Explain JUnit in Delivery.
+JUnit XML records outcomes.
+
+## 97. Explain parallel workers in Delivery.
+Two xdist workers run isolated cases.
+
+## 98. Explain audit gate in Delivery.
+Audit failure blocks CI.
+
+## 99. Explain dependency pins in Delivery.
+Exact dependency lock not yet committed.
+
+## 100. Explain release evidence in Delivery.
+Use actual run logs, not planned counts.
+
+## 101. Explain registration in Mandates.
+Create unique mandate reference.
+
+## 102. Explain active status in Mandates.
+Active mandates permit collections.
+
+## 103. Explain cancelled status in Mandates.
+Cancelled mandates block settlement.
+
+## 104. Explain duplicate mandate in Mandates.
+Reject duplicate registration.
+
+## 105. Explain unknown mandate in Mandates.
+Reject collection without active mandate.
+
+## 106. Explain collection eligibility in Mandates.
+Check at initiation and settlement.
+
+## 107. Explain amendment in Mandates.
+Amendment not implemented.
+
+## 108. Explain service user in Mandates.
+Service user identity not modeled.
+
+## 109. Explain payer consent in Mandates.
+Consent is assumed synthetic, not captured.
+
+## 110. Explain refund in Mandates.
+Full payment reversal is not a Direct Debit Guarantee implementation.
+
+## 111. Explain initiation in Lifecycle.
+Create validated payment record.
+
+## 112. Explain validation in Lifecycle.
+Check scheme, direction and amount.
+
+## 113. Explain approval in Lifecycle.
+CHAPS requires checker.
+
+## 114. Explain submission in Lifecycle.
+Only approved payments submit.
+
+## 115. Explain settlement in Lifecycle.
+Post balanced journal on due date.
+
+## 116. Explain rejection in Lifecycle.
+Reject approved or pending payment.
+
+## 117. Explain return in Lifecycle.
+Reverse settled payment once.
+
+## 118. Explain reservation in Lifecycle.
+Funds reservation not implemented.
+
+## 119. Explain clearing in Lifecycle.
+Clearing is abstracted by submit and settle.
+
+## 120. Explain terminal state in Lifecycle.
+Returned and rejected are terminal in the demo.
+
+## 121. Explain engine in Architecture.
+Bank class owns state transitions.
+
+## 122. Explain adapter in Architecture.
+Scheme behavior is conditional policy, not separate adapters.
+
+## 123. Explain API in Architecture.
+FastAPI exposes a read-only demo endpoint.
+
+## 124. Explain dashboard in Architecture.
+Button runs a fresh synthetic FPS scenario.
+
+## 125. Explain database snapshot in Architecture.
+PostgreSQL stores journal rows only.
+
+## 126. Explain in-memory state in Architecture.
+Payments and mandates are in memory.
+
+## 127. Explain process lock in Architecture.
+Lock is not distributed.
+
+## 128. Explain scheme policy in Architecture.
+Limits and dates are fictional.
+
+## 129. Explain test oracle in Architecture.
+Expected balance and journal sums independently asserted.
+
+## 130. Explain production gap in Architecture.
+No real scheme connectivity.
+
+## 131. Explain sort code in UK banking.
+UK bank routing identifier; not modeled.
+
+## 132. Explain account number in UK banking.
+Account identifier; not modeled.
+
+## 133. Explain GBP in UK banking.
+Amounts represented in pence.
+
+## 134. Explain FPS versus CHAPS in UK banking.
+FPS near real time; CHAPS gross settlement.
+
+## 135. Explain Bacs versus FPS in UK banking.
+Bacs batch versus FPS near real time.
+
+## 136. Explain RTGS in UK banking.
+Real-time gross settlement settles individually.
+
+## 137. Explain Direct Credit payroll in UK banking.
+Direct Credit can support payroll.
+
+## 138. Explain Direct Debit collection in UK banking.
+Direct Debit collects authorized funds.
+
+## 139. Explain scheme certification in UK banking.
+No certification claimed.
+
+## 140. Explain bank holiday in UK banking.
+Weekend-only calendar is insufficient for production.
+
+## 141. Explain project scope in Interview.
+Synthetic UK payment lifecycle and test suite.
+
+## 142. Explain business risk in Interview.
+Duplicate debit and overspending are key risks.
+
+## 143. Explain test strategy in Interview.
+Test states, financial invariants and failure paths.
+
+## 144. Explain defect example in Interview.
+Self approval should be rejected.
+
+## 145. Explain concurrency evidence in Interview.
+Two simultaneous debits: only one can succeed if funds insufficient.
+
+## 146. Explain financial invariant in Interview.
+Total debit equals total credit.
+
+## 147. Explain XML limitation in Interview.
+Synthetic envelopes are not ISO XSD validation.
+
+## 148. Explain database limitation in Interview.
+Journal persistence is not a full transactional banking database.
+
+## 149. Explain dashboard limitation in Interview.
+Dashboard runs one isolated FPS example.
+
+## 150. Explain next improvement in Interview.
+Add durable state, authenticated actors and official schema validation.
+</pre></section><section><h2>excel-driven-automation</h2><a href="https://github.com/yogeshpawar811/excel-driven-automation">Current repository</a><pre># 100 interview questions and answers
+
+## 1. Explain case ID in Workbook.
+Unique stable identifier.
+
+## 2. Explain run flag in Workbook.
+Yes selects execution.
+
+## 3. Explain step order in Workbook.
+Contiguous integers starting at one.
+
+## 4. Explain headers in Workbook.
+Exact schema required.
+
+## 5. Explain duplicate IDs in Workbook.
+Rejected during parsing.
+
+## 6. Explain formula cells in Workbook.
+Rejected in step target and value.
+
+## 7. Explain disabled cases in Workbook.
+Not collected as tests.
+
+## 8. Explain missing steps in Workbook.
+Rejected.
+
+## 9. Explain unknown keywords in Workbook.
+Rejected by allowlist.
+
+## 10. Explain binary workbook in Workbook.
+Generated by OpenPyXL and exported in CI.
+
+## 11. Explain dispatch in Engine.
+Explicit keyword branches.
+
+## 12. Explain variables in Engine.
+Dollar prefix resolves stored value.
+
+## 13. Explain scope in Engine.
+Fresh dictionary per case.
+
+## 14. Explain assertions in Engine.
+Python assertions stop on mismatch.
+
+## 15. Explain failure propagation in Engine.
+PyTest records failed case.
+
+## 16. Explain keyword extension in Engine.
+Add a handler and validation.
+
+## 17. Explain target resolution in Engine.
+Resolve before dispatch.
+
+## 18. Explain type preservation in Engine.
+Integer cells remain integers.
+
+## 19. Explain case isolation in Engine.
+Fresh variables per execution.
+
+## 20. Explain execution order in Engine.
+Sorted by step number.
+
+## 21. Explain browser context in UI.
+Fresh browser per UI case.
+
+## 22. Explain locator in UI.
+CSS selector identifies element.
+
+## 23. Explain fill in UI.
+Fill input with text.
+
+## 24. Explain click in UI.
+Trigger element interaction.
+
+## 25. Explain text assertion in UI.
+Check rendered text contains expected value.
+
+## 26. Explain navigation in UI.
+Relative path on demo host.
+
+## 27. Explain headless mode in UI.
+Chromium runs headless by default.
+
+## 28. Explain browser cleanup in UI.
+Finally closes browser.
+
+## 29. Explain greeting demo in UI.
+Not real authentication.
+
+## 30. Explain browser coverage in UI.
+Chromium only.
+
+## 31. Explain GET in API.
+Read endpoint.
+
+## 32. Explain POST in API.
+Send JSON body.
+
+## 33. Explain status in API.
+Compare HTTP status.
+
+## 34. Explain JSON extraction in API.
+Store top-level response field.
+
+## 35. Explain timeout in API.
+Five-second request timeout.
+
+## 36. Explain redirect in API.
+Automatic redirects disabled for HTTP.
+
+## 37. Explain relative URL in API.
+Reject absolute and network-path URLs.
+
+## 38. Explain negative amount in API.
+Expect 422.
+
+## 39. Explain strict integer in API.
+Reject boolean and noninteger inputs.
+
+## 40. Explain session in API.
+Fresh requests session per case.
+
+## 41. Explain parameterized query in Database.
+Bind values separately from SQL.
+
+## 42. Explain named query in Database.
+Only payment_amount is supported.
+
+## 43. Explain PostgreSQL in Database.
+Real database in CI.
+
+## 44. Explain transaction in Database.
+Server writes within connection context.
+
+## 45. Explain commit in Database.
+Successful context exit commits.
+
+## 46. Explain primary key in Database.
+Payment ID uniquely identifies row.
+
+## 47. Explain unique test data in Database.
+Generated IDs unique within suite.
+
+## 48. Explain independent assertion in Database.
+Read persisted amount separately.
+
+## 49. Explain connection cleanup in Database.
+Context manager closes connection.
+
+## 50. Explain database isolation in Database.
+Fresh CI database; repeated local runs need reset.
+
+## 51. Explain allowlist in Security.
+Only declared keywords accepted.
+
+## 52. Explain arbitrary code in Security.
+No eval or shell handler.
+
+## 53. Explain formula injection in Security.
+Reject formula-like step cells.
+
+## 54. Explain external URLs in Security.
+Relative URL guard, not a full sandbox.
+
+## 55. Explain secrets in Security.
+No production credentials in workbook.
+
+## 56. Explain SQL injection in Security.
+Fixed parameterized SQL.
+
+## 57. Explain dependency audit in Security.
+pip-audit blocks known findings.
+
+## 58. Explain trusted workbook in Security.
+Use trusted workbooks only.
+
+## 59. Explain browser navigation in Security.
+Browser redirects not restricted.
+
+## 60. Explain production limitations in Security.
+No production auth or sandbox.
+
+## 61. Explain parameterization in PyTest.
+Each enabled workbook case is one test.
+
+## 62. Explain collection in PyTest.
+Read workbook at collection.
+
+## 63. Explain case IDs in PyTest.
+IDs identify failures.
+
+## 64. Explain fixtures in PyTest.
+Provide isolated resources.
+
+## 65. Explain xdist in PyTest.
+Two workers in CI.
+
+## 66. Explain assertion failure in PyTest.
+Failed assertion stops case.
+
+## 67. Explain coverage in PyTest.
+Measures framework Python statements.
+
+## 68. Explain JUnit in PyTest.
+Machine-readable results.
+
+## 69. Explain Allure in PyTest.
+Raw results exported.
+
+## 70. Explain test count in PyTest.
+Count actual collected executions.
+
+## 71. Explain runner in CI.
+Ubuntu runner.
+
+## 72. Explain database service in CI.
+PostgreSQL 16 container.
+
+## 73. Explain health check in CI.
+Poll demo health endpoint.
+
+## 74. Explain browser install in CI.
+Install Chromium and dependencies.
+
+## 75. Explain audit gate in CI.
+Audit before tests.
+
+## 76. Explain artifact in CI.
+Upload reports even on failure.
+
+## 77. Explain workbook generation in CI.
+Generate before parallel collection.
+
+## 78. Explain Docker in CI.
+Dockerfile packages app and browser.
+
+## 79. Explain dependency pinning in CI.
+Not yet pinned.
+
+## 80. Explain release evidence in CI.
+Link actual successful run.
+
+## 81. Explain result status in Reporting.
+JUnit records pass/fail.
+
+## 82. Explain duration in Reporting.
+JUnit contains elapsed time.
+
+## 83. Explain failure details in Reporting.
+JUnit records failure text.
+
+## 84. Explain Excel export in Reporting.
+Export after workers finish.
+
+## 85. Explain worker aggregation in Reporting.
+JUnit combines worker results.
+
+## 86. Explain source workbook in Reporting.
+Keep input unchanged.
+
+## 87. Explain evidence in Reporting.
+Raw Allure and server logs.
+
+## 88. Explain coverage scope in Reporting.
+Framework only.
+
+## 89. Explain warnings in Reporting.
+Warnings are not failures.
+
+## 90. Explain traceability in Reporting.
+Case IDs link workbook to report.
+
+## 91. Explain hybrid testing in Design.
+Combine UI/API/DB keywords.
+
+## 92. Explain data-driven in Design.
+Input values externalized.
+
+## 93. Explain keyword-driven in Design.
+Steps specify operations.
+
+## 94. Explain maintainability in Design.
+Reuse handlers.
+
+## 95. Explain business users in Design.
+Add cases without code for existing keywords.
+
+## 96. Explain test data in Design.
+Synthetic values only.
+
+## 97. Explain test oracle in Design.
+Independent expected values.
+
+## 98. Explain environment in Design.
+BASE_URL and DATABASE_URL.
+
+## 99. Explain limitations in Design.
+Two-sheet schema, limited keywords.
+
+## 100. Explain next steps in Design.
+Add richer contracts and browser coverage.
+</pre></section><section><h2>continuous-quality-engineering</h2><a href="https://github.com/yogeshpawar811/continuous-quality-engineering">Current repository</a><pre># 100 interview questions and answers
+
+## 1. Explain fail closed in Release gates.
+Missing evidence blocks approval.
+
+## 2. Explain coverage threshold in Release gates.
+Minimum 85% in the demo.
+
+## 3. Explain pass rate in Release gates.
+All executed tests must pass.
+
+## 4. Explain missing metrics in Release gates.
+Missing required values fail.
+
+## 5. Explain NaN in Release gates.
+Nonfinite numbers fail.
+
+## 6. Explain boolean values in Release gates.
+Booleans are rejected.
+
+## 7. Explain custom policy in Release gates.
+Pass a policy mapping.
+
+## 8. Explain empty policy in Release gates.
+An empty policy cannot approve.
+
+## 9. Explain vulnerability threshold in Release gates.
+Zero known findings allowed.
+
+## 10. Explain release decision in Release gates.
+Every configured gate must pass.
+
+## 11. Explain trigger in CI.
+Push, PR and manual dispatch.
+
+## 12. Explain runner in CI.
+Ubuntu 24.04.
+
+## 13. Explain permissions in CI.
+Read-only contents.
+
+## 14. Explain checkout in CI.
+Fetch source.
+
+## 15. Explain Python setup in CI.
+Python 3.12.
+
+## 16. Explain static analysis in CI.
+Ruff checks selected errors.
+
+## 17. Explain audit in CI.
+pip-audit checks installed dependencies.
+
+## 18. Explain browser install in CI.
+Chromium with OS dependencies.
+
+## 19. Explain artifacts in CI.
+Reports uploaded even on failure.
+
+## 20. Explain failure handling in CI.
+A failed step fails the job.
+
+## 21. Explain p95 in Performance.
+95th percentile latency.
+
+## 22. Explain nearest rank in Performance.
+Ceiling of 0.95 times sample count.
+
+## 23. Explain concurrency in Performance.
+Four workers.
+
+## 24. Explain sample size in Performance.
+40 requests.
+
+## 25. Explain timeout in Performance.
+Five seconds.
+
+## 26. Explain error rate in Performance.
+Failed requests divided by total.
+
+## 27. Explain connection reuse in Performance.
+Shared HTTP client.
+
+## 28. Explain warmup in Performance.
+No separate warmup yet.
+
+## 29. Explain load limits in Performance.
+Small local probe only.
+
+## 30. Explain production relevance in Performance.
+Not production capacity evidence.
+
+## 31. Explain Bandit in Security.
+Python security checks.
+
+## 32. Explain Ruff in Security.
+Selected syntax and undefined-name checks.
+
+## 33. Explain pip-audit in Security.
+Known package vulnerabilities.
+
+## 34. Explain known findings in Security.
+Audit database dependent.
+
+## 35. Explain false negatives in Security.
+Clean scan does not prove safety.
+
+## 36. Explain secrets in Security.
+No dedicated secret scanner yet.
+
+## 37. Explain container scan in Security.
+No Trivy scan yet.
+
+## 38. Explain permissions in Security.
+Read-only workflow contents.
+
+## 39. Explain dependency pinning in Security.
+Not yet locked.
+
+## 40. Explain scope in Security.
+Synthetic local demo.
+
+## 41. Explain JUnit in Testing.
+XML test report.
+
+## 42. Explain skips in Testing.
+Excluded from pass-rate denominator.
+
+## 43. Explain errors in Testing.
+Count as failures.
+
+## 44. Explain empty suite in Testing.
+No pass-rate evidence.
+
+## 45. Explain coverage in Testing.
+Quality module statements.
+
+## 46. Explain browser in Testing.
+Chromium dashboard interaction.
+
+## 47. Explain API in Testing.
+FastAPI TestClient.
+
+## 48. Explain boundary in Testing.
+Threshold edges.
+
+## 49. Explain parameterization in Testing.
+Multiple input cases.
+
+## 50. Explain test count in Testing.
+Executions are not distinct workflows.
+
+## 51. Explain docs in Impact.
+No tests selected by classifier.
+
+## 52. Explain app in Impact.
+API, UI and performance.
+
+## 53. Explain quality in Impact.
+Unit tests.
+
+## 54. Explain unknown in Impact.
+All tests.
+
+## 55. Explain empty diff in Impact.
+All tests conservatively.
+
+## 56. Explain selection in Impact.
+Advisory classification.
+
+## 57. Explain git diff in Impact.
+Caller supplies paths.
+
+## 58. Explain dependency changes in Impact.
+All tests.
+
+## 59. Explain risk in Impact.
+Classifier can miss indirect dependencies.
+
+## 60. Explain full suite in Impact.
+CI still runs full suite.
+
+## 61. Explain mixed outcomes in Flakiness.
+Both pass and fail observed.
+
+## 62. Explain skipped in Flakiness.
+Ignored.
+
+## 63. Explain identity in Flakiness.
+Stable test names needed.
+
+## 64. Explain history in Flakiness.
+Input list of runs.
+
+## 65. Explain persistence in Flakiness.
+Not yet persisted.
+
+## 66. Explain retries in Flakiness.
+Not implemented.
+
+## 67. Explain environment in Flakiness.
+Can cause mixed outcomes.
+
+## 68. Explain root cause in Flakiness.
+Requires investigation.
+
+## 69. Explain quarantine in Flakiness.
+Not automatic.
+
+## 70. Explain trend in Flakiness.
+No stored trend yet.
+
+## 71. Explain health in Dashboard.
+Health endpoint returns ok.
+
+## 72. Explain metrics in Dashboard.
+Reads decision JSON.
+
+## 73. Explain refresh in Dashboard.
+Fetches current report.
+
+## 74. Explain missing report in Dashboard.
+Shows blocked state.
+
+## 75. Explain rendering in Dashboard.
+Uses textContent.
+
+## 76. Explain authentication in Dashboard.
+No production authentication.
+
+## 77. Explain HTML in Dashboard.
+Simple browser interface.
+
+## 78. Explain API in Dashboard.
+JSON endpoint.
+
+## 79. Explain Docker in Dashboard.
+Compose mounts reports read-only.
+
+## 80. Explain deployment in Dashboard.
+No production deployment.
+
+## 81. Explain coverage XML in Reports.
+Read line-rate.
+
+## 82. Explain JUnit parser in Reports.
+Count executed cases.
+
+## 83. Explain audit JSON in Reports.
+Count dependency findings.
+
+## 84. Explain performance JSON in Reports.
+Latency and error metrics.
+
+## 85. Explain decision JSON in Reports.
+Stores gate results.
+
+## 86. Explain artifact in Reports.
+CI downloadable evidence.
+
+## 87. Explain traceability in Reports.
+Link run ID.
+
+## 88. Explain duration in Reports.
+JUnit contains timings.
+
+## 89. Explain schema in Reports.
+Limited validation.
+
+## 90. Explain report integrity in Reports.
+Trusted local CI files only.
+
+## 91. Explain policy separation in Architecture.
+Separate evaluator from collection.
+
+## 92. Explain synthetic data in Architecture.
+No client data.
+
+## 93. Explain release approval in Architecture.
+Demo decision only.
+
+## 94. Explain rollback in Architecture.
+Not implemented.
+
+## 95. Explain observability in Architecture.
+Server logs and reports.
+
+## 96. Explain database in Architecture.
+Not implemented in this repo.
+
+## 97. Explain contract in Architecture.
+No dedicated contract suite yet.
+
+## 98. Explain scalability in Architecture.
+Local proof of concept.
+
+## 99. Explain limitations in Architecture.
+No persistent analytics or production security.
+
+## 100. Explain next steps in Architecture.
+Add validated history and stronger evidence controls.
+</pre></section></html>
